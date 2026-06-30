@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EEFE — Portal Escolar · E.E. Frei Eustáquio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="login-page">
+
+  <div class="bg-animated">
+    <div class="bg-particle" style="width:500px;height:500px;top:-150px;left:-150px;animation-delay:0s"></div>
+    <div class="bg-particle" style="width:350px;height:350px;bottom:-80px;left:25%;animation-delay:-3s"></div>
+    <div class="bg-particle" style="width:200px;height:200px;top:40%;right:52%;animation-delay:-6s"></div>
+    <div class="bg-diamond" style="top:12%;right:50%;width:70px;height:70px;animation-delay:-1s"></div>
+    <div class="bg-diamond" style="bottom:18%;left:6%;width:45px;height:45px;animation-delay:-4s"></div>
+    <div class="bg-diamond" style="top:65%;left:30%;width:28px;height:28px;animation-delay:-2s"></div>
+  </div>
+
+  <div class="login-container">
+
+    <!-- BRAND PANEL -->
+    <div class="login-brand">
+      <div class="brand-inner">
+        <div class="brand-logo-wrap">
+          <div class="brand-logo-svg">
+            <svg viewBox="0 0 220 250" xmlns="http://www.w3.org/2000/svg" width="130" height="140">
+              <g transform="translate(28,8) rotate(-18)">
+                <ellipse cx="10" cy="12" rx="5" ry="12" fill="#3D9142"/>
+                <ellipse cx="24" cy="5" rx="4" ry="10" fill="#3D9142" transform="rotate(22,24,5)"/>
+                <ellipse cx="2" cy="25" rx="4" ry="9" fill="#52C55A" transform="rotate(-18,2,25)"/>
+              </g>
+              <g transform="translate(60,6) rotate(18)">
+                <ellipse cx="10" cy="10" rx="4" ry="10" fill="#3D9142"/>
+                <ellipse cx="21" cy="4" rx="4" ry="8" fill="#52C55A" transform="rotate(28,21,4)"/>
+              </g>
+              <polygon points="110,55 192,132 110,209 28,132" fill="#1E9FD4"/>
+              <polygon points="110,55 192,132 110,209 28,132" fill="url(#dlg)" opacity="0.35"/>
+              <defs>
+                <linearGradient id="dlg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.4"/>
+                  <stop offset="100%" style="stop-color:#003d70;stop-opacity:0"/>
+                </linearGradient>
+              </defs>
+              <text x="110" y="150" font-family="Arial Black,sans-serif" font-size="46" font-weight="900"
+                fill="white" text-anchor="middle" letter-spacing="-1">EEFE</text>
+              <rect x="20" y="198" width="180" height="32" rx="3" fill="#1a1a1a"/>
+              <rect x="14" y="202" width="10" height="24" rx="2" fill="#2d2d2d"/>
+              <rect x="196" y="202" width="10" height="24" rx="2" fill="#2d2d2d"/>
+              <text x="110" y="219" font-family="Arial,sans-serif" font-size="11" font-weight="700"
+                fill="white" text-anchor="middle" letter-spacing="1.5">E.E FREI EUSTÁQUIO</text>
+            </svg>
+          </div>
+          <div class="brand-school-text">
+            <h1>E.E. Frei Eustáquio</h1>
+            <p class="brand-city"><i class="fas fa-map-marker-alt"></i> Santo Hipólito · Minas Gerais</p>
+            <span class="brand-badge"><i class="fas fa-graduation-cap"></i> Portal Escolar Digital</span>
+          </div>
+        </div>
+
+        <div class="brand-divider"></div>
+
+        <p class="brand-desc">
+          A Escola Estadual Frei Eustáquio, situada em Santo Hipólito/MG, oferece educação de qualidade
+          do Ensino Fundamental ao Médio, formando cidadãos comprometidos com o futuro de Minas Gerais.
+        </p>
+
+        <div class="brand-features">
+          <div class="brand-feature">
+            <div class="bf-icon"><i class="fas fa-newspaper"></i></div>
+            <div>
+              <h3>Notícias & Comunicados</h3>
+              <p>Publicações em tempo real da direção e coordenação</p>
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="bf-icon"><i class="fas fa-calendar-check"></i></div>
+            <div>
+              <h3>Calendário Escolar</h3>
+              <p>Datas de provas, eventos e feriados do ano letivo</p>
+            </div>
+          </div>
+          <div class="brand-feature">
+            <div class="bf-icon"><i class="fas fa-chalkboard"></i></div>
+            <div>
+              <h3>Gestão Pedagógica</h3>
+              <p>Painel de controle exclusivo para servidores e professores</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-footer-note">
+          <i class="fas fa-shield-halved"></i>
+          <span>Secretaria de Estado de Educação de Minas Gerais — SEE/MG</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div class="login-panel">
+      <div class="login-card">
+
+        <div class="login-card-top">
+          <div class="login-logo-mobile">
+            <svg viewBox="0 0 100 100" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="50,5 95,50 50,95 5,50" fill="#1E9FD4"/>
+              <text x="50" y="62" font-family="Arial Black" font-size="27" font-weight="900"
+                fill="white" text-anchor="middle">EE</text>
+            </svg>
+          </div>
+          <div>
+            <h2>Bem-vindo(a)!</h2>
+            <p>Selecione seu perfil de acesso para continuar</p>
+          </div>
+        </div>
+
+        <div class="tab-switch" role="tablist">
+          <button class="tab-btn active" data-tab="aluno" onclick="switchTab('aluno')">
+            <i class="fas fa-user-graduate"></i> Aluno
+          </button>
+          <button class="tab-btn" data-tab="servidor" onclick="switchTab('servidor')">
+            <i class="fas fa-chalkboard-teacher"></i> Servidor
+          </button>
+        </div>
+
+        <!-- Form Aluno -->
+        <form id="form-aluno" class="auth-form" onsubmit="handleLogin(event,'aluno')">
+          <div class="input-group">
+            <label for="aluno-nome">Nome completo</label>
+            <div class="input-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" id="aluno-nome" placeholder="Seu nome completo" autocomplete="name" required>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="aluno-email">E-mail do aluno</label>
+            <div class="input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="aluno-email" placeholder="aluno@escola.com" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="aluno-senha">Senha</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="aluno-senha" placeholder="••••••••" required>
+              <button type="button" class="eye-btn" onclick="togglePwd('aluno-senha',this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="form-row-opt">
+            <label class="check-label"><input type="checkbox"> <span>Lembrar acesso</span></label>
+            <a href="#" class="link-forgot">Esqueci a senha</a>
+          </div>
+          <button type="submit" class="btn-submit btn-aluno">
+            <span class="btn-label">Acessar como Aluno</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- Form Servidor -->
+        <form id="form-servidor" class="auth-form hidden" onsubmit="handleLogin(event,'servidor')">
+          <div class="input-group">
+            <label for="servidor-nome">Nome do servidor</label>
+            <div class="input-wrap">
+              <i class="fas fa-id-badge"></i>
+              <input type="text" id="servidor-nome" placeholder="Seu nome completo" required>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="servidor-email">E-mail institucional</label>
+            <div class="input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" id="servidor-email" placeholder="servidor@escola.com" required>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="servidor-senha">Senha</label>
+            <div class="input-wrap">
+              <i class="fas fa-lock"></i>
+              <input type="password" id="servidor-senha" placeholder="••••••••" required>
+              <button type="button" class="eye-btn" onclick="togglePwd('servidor-senha',this)">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="servidor-cargo">Cargo / Função</label>
+            <div class="input-wrap">
+              <i class="fas fa-briefcase"></i>
+              <select id="servidor-cargo">
+                <option value="">Selecione seu cargo</option>
+                <option>Diretor(a)</option>
+                <option>Vice-Diretor(a)</option>
+                <option>Coordenador(a) Pedagógico</option>
+                <option>Professor(a)</option>
+                <option>Secretário(a) Escolar</option>
+                <option>Auxiliar Administrativo</option>
+                <option>Serviços Gerais</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row-opt">
+            <label class="check-label"><input type="checkbox"> <span>Lembrar acesso</span></label>
+            <a href="#" class="link-forgot">Esqueci a senha</a>
+          </div>
+          <button type="submit" class="btn-submit btn-servidor">
+            <span class="btn-label">Acessar como Servidor</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="login-demo-info">
+          <i class="fas fa-circle-info"></i>
+          <span>Modo demonstração — use qualquer e-mail e senha para explorar o sistema</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

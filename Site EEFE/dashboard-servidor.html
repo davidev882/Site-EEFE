@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Servidor — EEFE</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dashboard-page dash-servidor">
+
+<div class="sb-overlay" id="sb-overlay" onclick="closeSidebarMobile()"></div>
+
+<!-- ========================
+     SIDEBAR
+     ======================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,5 95,50 50,95 5,50" fill="#1E9FD4"/>
+        <text x="50" y="62" font-family="Arial Black" font-size="26" font-weight="900"
+          fill="white" text-anchor="middle">EE</text>
+      </svg>
+    </div>
+    <div class="sb-title">
+      <h2>EEFE <span class="staff-tag"><i class="fas fa-shield-halved"></i> Admin</span></h2>
+      <p>Painel do Servidor</p>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="nav-section">
+      <div class="nav-label">Visão Geral</div>
+      <a class="nav-link active" id="nav-home" href="javascript:void(0)" onclick="showSection('home')">
+        <i class="fas fa-house"></i><span>Dashboard</span>
+      </a>
+      <a class="nav-link" id="nav-news" href="javascript:void(0)" onclick="showSection('publicacoes')">
+        <i class="fas fa-newspaper"></i><span>Publicações</span>
+        <span class="nav-badge" id="post-count">8</span>
+      </a>
+      <a class="nav-link" id="nav-create" href="javascript:void(0)" onclick="showSection('nova-publicacao')">
+        <i class="fas fa-plus-circle"></i><span>Nova Publicação</span>
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Gestão Escolar</div>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em desenvolvimento.','info')">
+        <i class="fas fa-users"></i><span>Alunos</span>
+      </a>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em desenvolvimento.','info')">
+        <i class="fas fa-user-tie"></i><span>Servidores</span>
+      </a>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em desenvolvimento.','info')">
+        <i class="fas fa-calendar-alt"></i><span>Calendário</span>
+      </a>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em desenvolvimento.','info')">
+        <i class="fas fa-bell"></i><span>Notificações</span>
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Conteúdo</div>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em desenvolvimento.','info')">
+        <i class="fas fa-images"></i><span>Galeria de Fotos</span>
+      </a>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em desenvolvimento.','info')">
+        <i class="fas fa-download"></i><span>Documentos</span>
+      </a>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em desenvolvimento.','info')">
+        <i class="fas fa-chart-bar"></i><span>Relatórios</span>
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Sistema</div>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Em desenvolvimento.','info')">
+        <i class="fas fa-gear"></i><span>Configurações</span>
+      </a>
+      <a class="nav-link" href="dashboard-aluno.html">
+        <i class="fas fa-eye"></i><span>Ver como Aluno</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-avatar u-initials">?</div>
+      <div class="sb-user-info">
+        <h4 class="u-name">Carregando...</h4>
+        <p class="u-cargo">Servidor</p>
+      </div>
+      <button class="sb-logout" onclick="logout()" title="Sair"><i class="fas fa-arrow-right-from-bracket"></i></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ========================
+     MAIN
+     ======================== -->
+<main class="main-content" id="main-content">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="topbar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+
+    <div class="topbar-search">
+      <i class="fas fa-magnifying-glass"></i>
+      <input type="search" placeholder="Buscar publicações...">
+    </div>
+
+    <div class="topbar-right">
+      <span class="topbar-date" id="topbar-date"></span>
+
+      <button class="icon-btn" onclick="showSection('nova-publicacao')" title="Nova Publicação"
+        style="background:var(--blue);color:white">
+        <i class="fas fa-plus"></i>
+      </button>
+
+      <button class="icon-btn" onclick="showToast('Nenhuma notificação.','info')">
+        <i class="fas fa-bell"></i>
+        <span class="icon-badge">2</span>
+      </button>
+
+      <button class="topbar-user" onclick="openModal('profile-modal')">
+        <div class="topbar-av u-initials">?</div>
+        <span class="topbar-user-name u-name">...</span>
+        <i class="fas fa-chevron-down" style="font-size:0.7rem;color:#aaa"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="dash-body">
+
+    <!-- ===== HOME (DASHBOARD) ===== -->
+    <section id="section-home">
+
+      <!-- Welcome Banner -->
+      <div class="welcome-banner" style="background:linear-gradient(135deg,#1a1a2e,#0056A0,#1E9FD4)">
+        <div class="wb-text">
+          <p><i class="fas fa-shield-halved"></i> Painel Administrativo</p>
+          <h1 class="u-name">Servidor</h1>
+          <span class="u-cargo">Escola Estadual Frei Eustáquio</span>
+        </div>
+        <div class="wb-icon" style="background:rgba(255,255,255,0.12)">
+          <i class="fas fa-chalkboard-teacher"></i>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr))">
+        <div class="stat-card">
+          <div class="stat-ico ico-blue"><i class="fas fa-newspaper"></i></div>
+          <div class="stat-info"><h3 id="stat-posts">8</h3><p>Publicações ativas</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico ico-green"><i class="fas fa-users"></i></div>
+          <div class="stat-info"><h3>342</h3><p>Alunos matriculados</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico ico-orange"><i class="fas fa-user-tie"></i></div>
+          <div class="stat-info"><h3>28</h3><p>Servidores</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico ico-purple"><i class="fas fa-chalkboard"></i></div>
+          <div class="stat-info"><h3>14</h3><p>Turmas ativas</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico ico-red"><i class="fas fa-calendar-days"></i></div>
+          <div class="stat-info"><h3>6</h3><p>Eventos este mês</p></div>
+        </div>
+      </div>
+
+      <!-- Mgmt Quick Actions -->
+      <div style="margin-bottom:8px">
+        <h2 style="font-size:0.95rem;font-weight:800;color:var(--dark);margin-bottom:14px">
+          <i class="fas fa-bolt" style="color:var(--blue)"></i> Ações Rápidas
+        </h2>
+      </div>
+      <div class="mgmt-grid">
+        <div class="mgmt-card" onclick="showSection('nova-publicacao')">
+          <i class="fas fa-plus-circle ico-c1"></i>
+          <span class="mc-label">Nova Publicação</span>
+        </div>
+        <div class="mgmt-card" onclick="showSection('publicacoes')">
+          <i class="fas fa-list-ul ico-c2"></i>
+          <span class="mc-count" id="mgmt-post-count">8</span>
+          <span class="mc-label">Gerenciar Posts</span>
+        </div>
+        <div class="mgmt-card" onclick="showToast('Módulo de alunos em desenvolvimento.','info')">
+          <i class="fas fa-users ico-c3"></i>
+          <span class="mc-count">342</span>
+          <span class="mc-label">Alunos</span>
+        </div>
+        <div class="mgmt-card" onclick="showToast('Calendário em desenvolvimento.','info')">
+          <i class="fas fa-calendar-alt ico-c4"></i>
+          <span class="mc-count">6</span>
+          <span class="mc-label">Eventos</span>
+        </div>
+        <div class="mgmt-card" onclick="showToast('Relatórios em desenvolvimento.','info')">
+          <i class="fas fa-chart-bar" style="color:#28A745"></i>
+          <span class="mc-label">Relatórios</span>
+        </div>
+        <div class="mgmt-card" onclick="showToast('Galeria em desenvolvimento.','info')">
+          <i class="fas fa-images" style="color:#E65100"></i>
+          <span class="mc-label">Galeria</span>
+        </div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="content-grid">
+        <!-- Feed + Recentes -->
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h2><i class="fas fa-newspaper"></i> Publicações Recentes</h2>
+              <button class="card-action" onclick="showSection('publicacoes')">
+                Gerenciar todas <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+            <div class="card-body">
+              <div id="posts-feed"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <!-- Events -->
+          <div class="card">
+            <div class="card-head">
+              <h2><i class="fas fa-calendar-days"></i> Próximos Eventos</h2>
+            </div>
+            <div class="card-body">
+              <div id="events-list"></div>
+            </div>
+          </div>
+
+          <!-- Escola Info card -->
+          <div class="card">
+            <div class="card-head">
+              <h2><i class="fas fa-circle-info"></i> Sobre a EEFE</h2>
+            </div>
+            <div class="card-body" style="font-size:0.83rem;color:#555;line-height:1.9">
+              <span><i class="fas fa-map-marker-alt" style="color:var(--blue);width:16px"></i> Santo Hipólito — MG</span><br>
+              <span><i class="fas fa-phone" style="color:var(--blue);width:16px"></i> (38) 3746-XXXX</span><br>
+              <span><i class="fas fa-envelope" style="color:var(--blue);width:16px"></i> eefe@educacao.mg.gov.br</span><br>
+              <span><i class="fas fa-clock" style="color:var(--blue);width:16px"></i> Seg–Sex: 7h às 17h</span><br>
+              <span><i class="fas fa-graduation-cap" style="color:var(--blue);width:16px"></i> Fundamental II + Médio</span>
+            </div>
+          </div>
+
+          <!-- Status Sistema -->
+          <div class="card" style="border:2px solid #E8F5E9">
+            <div class="card-head">
+              <h2><i class="fas fa-server" style="color:var(--green)"></i> Status do Sistema</h2>
+            </div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:12px;font-size:0.82rem">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span style="color:#555">Portal Online</span>
+                <span style="background:#E8F5E9;color:#2E7D32;font-size:0.72rem;font-weight:700;padding:2px 9px;border-radius:50px">
+                  <i class="fas fa-circle" style="font-size:0.5rem"></i> Ativo
+                </span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span style="color:#555">Banco de Dados</span>
+                <span style="background:#E8F5E9;color:#2E7D32;font-size:0.72rem;font-weight:700;padding:2px 9px;border-radius:50px">
+                  <i class="fas fa-circle" style="font-size:0.5rem"></i> Ativo
+                </span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span style="color:#555">Última atualização</span>
+                <span style="color:#aaa">agora mesmo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PUBLICAÇÕES (Gerenciar) ===== -->
+    <section id="section-publicacoes" class="hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:14px;flex-wrap:wrap">
+        <div>
+          <h1 style="font-size:1.5rem;font-weight:900;color:var(--dark)">Gerenciar Publicações</h1>
+          <p style="color:#888;font-size:0.88rem;margin-top:4px">Edite, publique ou remova publicações do portal</p>
+        </div>
+        <button class="btn btn-primary" onclick="showSection('nova-publicacao')">
+          <i class="fas fa-plus"></i> Nova Publicação
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2><i class="fas fa-list-ul"></i> Todas as Publicações</h2>
+          <div style="display:flex;gap:6px">
+            <button class="card-action filter-btn active" data-cat="all" onclick="filterPosts('all')">Todas</button>
+            <button class="card-action filter-btn" data-cat="aviso" onclick="filterPosts('aviso')">Avisos</button>
+            <button class="card-action filter-btn" data-cat="evento" onclick="filterPosts('evento')">Eventos</button>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <div class="table-wrap">
+            <table class="post-tbl">
+              <thead>
+                <tr>
+                  <th>Título</th>
+                  <th>Categoria</th>
+                  <th>Data</th>
+                  <th>Autor</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="posts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NOVA PUBLICAÇÃO ===== -->
+    <section id="section-nova-publicacao" class="hidden">
+      <div style="margin-bottom:22px">
+        <h1 style="font-size:1.5rem;font-weight:900;color:var(--dark)">Nova Publicação</h1>
+        <p style="color:#888;font-size:0.88rem;margin-top:4px">Crie e publique conteúdo para alunos e a comunidade escolar</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:22px" id="create-grid">
+        <!-- Form -->
+        <form class="create-post" onsubmit="createPost(event)">
+          <div class="cp-header">
+            <i class="fas fa-pen-to-square"></i>
+            <h2>Escrever Publicação</h2>
+          </div>
+          <div class="cp-body">
+            <div class="form-row">
+              <div class="f-field">
+                <label>Título da publicação *</label>
+                <input type="text" id="np-title" placeholder="Ex: Reunião de Pais — Julho 2025" required>
+              </div>
+              <div class="f-field">
+                <label>Categoria *</label>
+                <select id="np-cat" required>
+                  <option value="">Selecione a categoria</option>
+                  <option value="aviso">Aviso</option>
+                  <option value="evento">Evento</option>
+                  <option value="noticia">Notícia</option>
+                  <option value="comunicado">Comunicado</option>
+                  <option value="esporte">Esporte</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row single">
+              <div class="f-field">
+                <label>Conteúdo completo *</label>
+                <textarea id="np-content" placeholder="Escreva o conteúdo da publicação aqui..." rows="6" required></textarea>
+              </div>
+            </div>
+            <div class="cp-actions">
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Publicar agora
+              </button>
+              <button type="reset" class="btn btn-outline">
+                <i class="fas fa-rotate-left"></i> Limpar
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Preview / Tips -->
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card">
+            <div class="card-head"><h2><i class="fas fa-lightbulb"></i> Dicas de Publicação</h2></div>
+            <div class="card-body" style="font-size:0.82rem;color:#555;line-height:1.85">
+              <ul style="padding-left:18px;display:flex;flex-direction:column;gap:8px">
+                <li>Use <strong>títulos claros</strong> e objetivos</li>
+                <li>Informe sempre <strong>data, hora e local</strong> de eventos</li>
+                <li>Para avisos urgentes, use a categoria <strong>"Aviso"</strong></li>
+                <li>Comunicados oficiais devem ter <strong>assinatura da direção</strong></li>
+                <li>Revise o texto antes de publicar</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2><i class="fas fa-tags"></i> Categorias</h2></div>
+            <div class="card-body" style="display:flex;flex-direction:column;gap:10px;font-size:0.82rem">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="post-cat c-aviso">Aviso</span>
+                <span style="color:#555">Urgente, prazo, atenção</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="post-cat c-evento">Evento</span>
+                <span style="color:#555">Atividades programadas</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="post-cat c-noticia">Notícia</span>
+                <span style="color:#555">Conquistas e informações</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="post-cat c-comunicado">Comunicado</span>
+                <span style="color:#555">Ofícios e documentos</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="post-cat c-esporte">Esporte</span>
+                <span style="color:#555">Jogos e campeonatos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="background:var(--blue-pale);border-color:var(--blue-light,#74C6E8)">
+            <div class="card-body" style="font-size:0.8rem;color:var(--blue-dark);line-height:1.65">
+              <i class="fas fa-circle-info" style="margin-right:6px"></i>
+              Publicações são exibidas imediatamente para todos os alunos no portal após a criação.
+              Você pode transformar em rascunho a qualquer momento na aba Gerenciar.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.dash-body -->
+</main>
+
+<!-- ========================
+     MODALS
+     ======================== -->
+
+<!-- Post View Modal -->
+<div class="modal-overlay" id="post-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modal-title">Título</h2>
+      <button class="modal-close" onclick="closeModal('post-modal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-meta">
+      <div id="modal-cat"></div>
+      <span class="modal-date" id="modal-date"></span>
+      <span class="modal-author" id="modal-author"></span>
+    </div>
+    <div class="modal-content" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-overlay" id="profile-modal">
+  <div class="modal" style="max-width:380px;text-align:center">
+    <div class="modal-head">
+      <h2>Meu Perfil — Servidor</h2>
+      <button class="modal-close" onclick="closeModal('profile-modal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0 20px">
+      <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#3D9142,#2d7a32);
+        display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:white"
+        class="u-initials">?</div>
+      <div>
+        <div style="font-size:1.1rem;font-weight:800;color:var(--dark)" class="u-name">...</div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-top:3px" class="u-email">...</div>
+        <div style="margin-top:8px">
+          <span style="background:#E8F5E9;color:#2E7D32;font-size:0.74rem;font-weight:700;
+            padding:3px 10px;border-radius:50px" class="u-cargo">Servidor</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-outline" style="flex:1" onclick="closeModal('profile-modal')">Fechar</button>
+      <button class="btn btn-danger2" style="flex:1" onclick="logout()">
+        <i class="fas fa-arrow-right-from-bracket"></i> Sair
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+<script>
+  function showSection(name) {
+    document.querySelectorAll('[id^="section-"]').forEach(s => s.classList.add('hidden'));
+    document.getElementById(`section-${name}`)?.classList.remove('hidden');
+
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    const map = {
+      'home':'nav-home',
+      'publicacoes':'nav-news',
+      'nova-publicacao':'nav-create'
+    };
+    document.getElementById(map[name])?.classList.add('active');
+    closeSidebarMobile();
+
+    // Update stats
+    if (name === 'home' || name === 'publicacoes') {
+      const cnt = getPosts().length;
+      const el1 = document.getElementById('stat-posts');
+      const el2 = document.getElementById('post-count');
+      const el3 = document.getElementById('mgmt-post-count');
+      if (el1) el1.textContent = cnt;
+      if (el2) el2.textContent = cnt;
+      if (el3) el3.textContent = cnt;
+    }
+  }
+
+  // Responsive grid for create post
+  function adjustCreateGrid() {
+    const grid = document.getElementById('create-grid');
+    if (!grid) return;
+    if (window.innerWidth < 900) {
+      grid.style.gridTemplateColumns = '1fr';
+    } else {
+      grid.style.gridTemplateColumns = '1fr 320px';
+    }
+  }
+  window.addEventListener('resize', adjustCreateGrid);
+  document.addEventListener('DOMContentLoaded', adjustCreateGrid);
+</script>
+</body>
+</html>

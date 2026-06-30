@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal do Aluno — EEFE</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="dashboard-page dash-aluno">
+
+<!-- Sidebar Mobile Overlay -->
+<div class="sb-overlay" id="sb-overlay" onclick="closeSidebarMobile()"></div>
+
+<!-- ========================
+     SIDEBAR
+     ======================== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,5 95,50 50,95 5,50" fill="#1E9FD4"/>
+        <text x="50" y="62" font-family="Arial Black" font-size="26" font-weight="900"
+          fill="white" text-anchor="middle">EE</text>
+      </svg>
+    </div>
+    <div class="sb-title">
+      <h2>EEFE</h2>
+      <p>Portal do Aluno</p>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="nav-section">
+      <div class="nav-label">Principal</div>
+      <a class="nav-link active" id="nav-home" href="javascript:void(0)" onclick="showSection('home')">
+        <i class="fas fa-house"></i><span>Início</span>
+      </a>
+      <a class="nav-link" id="nav-news" href="javascript:void(0)" onclick="showSection('noticias')">
+        <i class="fas fa-newspaper"></i><span>Notícias</span>
+        <span class="nav-badge">8</span>
+      </a>
+      <a class="nav-link" id="nav-events" href="javascript:void(0)" onclick="showSection('eventos')">
+        <i class="fas fa-calendar-days"></i><span>Calendário</span>
+      </a>
+      <a class="nav-link" id="nav-comunicados" href="javascript:void(0)" onclick="showSection('comunicados')">
+        <i class="fas fa-bullhorn"></i><span>Comunicados</span>
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Escolar</div>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em breve disponível!','info')">
+        <i class="fas fa-book-open"></i><span>Materiais</span>
+      </a>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em breve disponível!','info')">
+        <i class="fas fa-chart-line"></i><span>Notas</span>
+      </a>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em breve disponível!','info')">
+        <i class="fas fa-clipboard-check"></i><span>Frequência</span>
+      </a>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Módulo em breve disponível!','info')">
+        <i class="fas fa-trophy"></i><span>Conquistas</span>
+      </a>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Conta</div>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Perfil em construção.','info')">
+        <i class="fas fa-user-circle"></i><span>Meu Perfil</span>
+      </a>
+      <a class="nav-link" href="javascript:void(0)" onclick="showToast('Configurações em breve.','info')">
+        <i class="fas fa-gear"></i><span>Configurações</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="sb-footer">
+    <div class="sb-user">
+      <div class="sb-avatar u-initials">?</div>
+      <div class="sb-user-info">
+        <h4 class="u-name">Carregando...</h4>
+        <p class="u-email"></p>
+      </div>
+      <button class="sb-logout" onclick="logout()" title="Sair"><i class="fas fa-arrow-right-from-bracket"></i></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ========================
+     MAIN
+     ======================== -->
+<main class="main-content" id="main-content">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button class="topbar-toggle" onclick="toggleSidebar()" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="topbar-search">
+      <i class="fas fa-magnifying-glass"></i>
+      <input type="search" placeholder="Buscar notícias, eventos..." oninput="searchPosts(this.value)">
+    </div>
+
+    <div class="topbar-right">
+      <span class="topbar-date" id="topbar-date"></span>
+
+      <button class="icon-btn" onclick="showToast('Nenhuma nova mensagem.','info')" title="Mensagens">
+        <i class="fas fa-envelope"></i>
+      </button>
+
+      <button class="icon-btn" title="Notificações" onclick="openModal('notif-modal')">
+        <i class="fas fa-bell"></i>
+        <span class="icon-badge">3</span>
+      </button>
+
+      <button class="topbar-user" onclick="openModal('profile-modal')">
+        <div class="topbar-av u-initials">?</div>
+        <span class="topbar-user-name u-name">...</span>
+        <i class="fas fa-chevron-down" style="font-size:0.7rem;color:#aaa"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="dash-body">
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="section-home">
+
+      <!-- Welcome -->
+      <div class="welcome-banner">
+        <div class="wb-text">
+          <p>Bem-vindo(a) de volta ao portal!</p>
+          <h1 class="u-name">Aluno</h1>
+          <span id="wb-date-str">Escola Estadual Frei Eustáquio — Santo Hipólito/MG</span>
+        </div>
+        <div class="wb-icon"><i class="fas fa-graduation-cap"></i></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-ico ico-blue"><i class="fas fa-newspaper"></i></div>
+          <div class="stat-info"><h3>8</h3><p>Publicações novas</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico ico-green"><i class="fas fa-calendar-check"></i></div>
+          <div class="stat-info"><h3>6</h3><p>Eventos este mês</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico ico-orange"><i class="fas fa-bell"></i></div>
+          <div class="stat-info"><h3>3</h3><p>Comunicados pendentes</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-ico ico-purple"><i class="fas fa-calendar-days"></i></div>
+          <div class="stat-info"><h3>28</h3><p>Dias p/ férias</p></div>
+        </div>
+      </div>
+
+      <!-- Content Grid -->
+      <div class="content-grid">
+        <!-- LEFT: Feed de Notícias -->
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-head">
+              <h2><i class="fas fa-newspaper"></i> Últimas Publicações</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button class="card-action filter-btn active" data-cat="all" onclick="filterPosts('all')">Todas</button>
+                <button class="card-action filter-btn" data-cat="aviso" onclick="filterPosts('aviso')">Avisos</button>
+                <button class="card-action filter-btn" data-cat="evento" onclick="filterPosts('evento')">Eventos</button>
+                <button class="card-action filter-btn" data-cat="comunicado" onclick="filterPosts('comunicado')">Comunicados</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="posts-feed">
+                <div style="text-align:center;padding:40px;color:#aaa">
+                  <i class="fas fa-circle-notch fa-spin" style="font-size:1.5rem"></i>
+                  <p style="margin-top:10px">Carregando publicações...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="card">
+            <div class="card-head">
+              <h2><i class="fas fa-bolt"></i> Acesso Rápido</h2>
+            </div>
+            <div class="card-body">
+              <div class="qlinks-grid">
+                <div class="qlink" onclick="showToast('Portal em desenvolvimento.','info')">
+                  <i class="fas fa-file-alt"></i><span>Boletim Escolar</span>
+                </div>
+                <div class="qlink" onclick="showToast('Portal em desenvolvimento.','info')">
+                  <i class="fas fa-clipboard-check"></i><span>Frequência</span>
+                </div>
+                <div class="qlink" onclick="showToast('Portal em desenvolvimento.','info')">
+                  <i class="fas fa-book"></i><span>Biblioteca</span>
+                </div>
+                <div class="qlink" onclick="showToast('Portal em desenvolvimento.','info')">
+                  <i class="fas fa-calendar-alt"></i><span>Horário de Aulas</span>
+                </div>
+                <div class="qlink" onclick="showToast('Portal em desenvolvimento.','info')">
+                  <i class="fas fa-utensils"></i><span>Cardápio Escolar</span>
+                </div>
+                <div class="qlink" onclick="showToast('Portal em desenvolvimento.','info')">
+                  <i class="fas fa-bus"></i><span>Transporte</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Events + Info -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <!-- Próximos Eventos -->
+          <div class="card">
+            <div class="card-head">
+              <h2><i class="fas fa-calendar-days"></i> Próximos Eventos</h2>
+              <button class="card-action" onclick="showSection('eventos')">Ver todos <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="card-body">
+              <div id="events-list"></div>
+            </div>
+          </div>
+
+          <!-- Escola Info -->
+          <div class="card">
+            <div class="card-head">
+              <h2><i class="fas fa-school"></i> Sobre a Escola</h2>
+            </div>
+            <div class="card-body" style="font-size:0.85rem;color:#555;line-height:1.8">
+              <p style="margin-bottom:10px">
+                <strong>E.E. Frei Eustáquio</strong> — Fundada em homenagem ao Frei Eustáquio Pereira (1793–1873),
+                conhecido como o "Apóstolo dos Pobres", franciscano que dedicou sua vida ao sertão mineiro.
+              </p>
+              <div style="display:flex;flex-direction:column;gap:7px">
+                <span><i class="fas fa-map-marker-alt" style="color:var(--blue);width:16px"></i> Santo Hipólito, MG</span>
+                <span><i class="fas fa-phone" style="color:var(--blue);width:16px"></i> (38) 3746-XXXX</span>
+                <span><i class="fas fa-envelope" style="color:var(--blue);width:16px"></i> eefe@educacao.mg.gov.br</span>
+                <span><i class="fas fa-clock" style="color:var(--blue);width:16px"></i> Seg–Sex, 7h às 17h</span>
+                <span><i class="fas fa-graduation-cap" style="color:var(--blue);width:16px"></i> Ensino Fund. e Médio</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frase do dia -->
+          <div class="card" style="background:linear-gradient(135deg,#1A1A2E,#16213E);color:white;border:none">
+            <div class="card-body">
+              <div style="font-size:1.8rem;margin-bottom:8px;opacity:0.6">"</div>
+              <p style="font-size:0.88rem;line-height:1.7;font-style:italic;color:rgba(255,255,255,0.85)">
+                A educação é a arma mais poderosa que você pode usar para mudar o mundo.
+              </p>
+              <p style="font-size:0.76rem;color:rgba(255,255,255,0.45);margin-top:10px">— Nelson Mandela</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NOTICIAS SECTION ===== -->
+    <section id="section-noticias" class="hidden">
+      <div style="margin-bottom:22px">
+        <h1 style="font-size:1.5rem;font-weight:900;color:var(--dark)">Todas as Publicações</h1>
+        <p style="color:#888;font-size:0.88rem;margin-top:4px">Notícias, avisos, comunicados e eventos da escola</p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2><i class="fas fa-filter"></i> Filtrar por categoria</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="card-action filter-btn active" data-cat="all" onclick="filterPostsAll('all')">Todas</button>
+            <button class="card-action filter-btn" data-cat="aviso" onclick="filterPostsAll('aviso')">Avisos</button>
+            <button class="card-action filter-btn" data-cat="evento" onclick="filterPostsAll('evento')">Eventos</button>
+            <button class="card-action filter-btn" data-cat="comunicado" onclick="filterPostsAll('comunicado')">Comunicados</button>
+            <button class="card-action filter-btn" data-cat="noticia" onclick="filterPostsAll('noticia')">Notícias</button>
+            <button class="card-action filter-btn" data-cat="esporte" onclick="filterPostsAll('esporte')">Esportes</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div id="posts-feed-all"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EVENTOS SECTION ===== -->
+    <section id="section-eventos" class="hidden">
+      <div style="margin-bottom:22px">
+        <h1 style="font-size:1.5rem;font-weight:900;color:var(--dark)">Calendário Escolar</h1>
+        <p style="color:#888;font-size:0.88rem;margin-top:4px">Eventos, provas e datas importantes de 2025</p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2><i class="fas fa-calendar-days"></i> Próximos Eventos — Junho / Julho 2025</h2>
+        </div>
+        <div class="card-body">
+          <div id="events-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMUNICADOS SECTION ===== -->
+    <section id="section-comunicados" class="hidden">
+      <div style="margin-bottom:22px">
+        <h1 style="font-size:1.5rem;font-weight:900;color:var(--dark)">Comunicados Oficiais</h1>
+        <p style="color:#888;font-size:0.88rem;margin-top:4px">Avisos e comunicados da direção e coordenação</p>
+      </div>
+      <div class="card">
+        <div class="card-body"><div id="posts-comunicados"></div></div>
+      </div>
+    </section>
+
+  </div><!-- /.dash-body -->
+</main>
+
+<!-- ========================
+     MODALS
+     ======================== -->
+
+<!-- Post Modal -->
+<div class="modal-overlay" id="post-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modal-title">Título</h2>
+      <button class="modal-close" onclick="closeModal('post-modal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="modal-meta">
+      <div id="modal-cat"></div>
+      <span class="modal-date" id="modal-date"></span>
+      <span class="modal-author" id="modal-author"></span>
+    </div>
+    <div class="modal-content" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Notifications Modal -->
+<div class="modal-overlay" id="notif-modal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head">
+      <h2><i class="fas fa-bell" style="color:var(--blue)"></i> Notificações</h2>
+      <button class="modal-close" onclick="closeModal('notif-modal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <div style="padding:14px 0;border-bottom:1px solid #f0f0f0">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--dark)">Inscrições ENEM encerram em 28/06</div>
+        <div style="font-size:0.76rem;color:#aaa;margin-top:3px">Secretaria · há 2 dias</div>
+      </div>
+      <div style="padding:14px 0;border-bottom:1px solid #f0f0f0">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--dark)">Reunião de Pais — 15 de Julho</div>
+        <div style="font-size:0.76rem;color:#aaa;margin-top:3px">Direção · há 4 dias</div>
+      </div>
+      <div style="padding:14px 0">
+        <div style="font-size:0.82rem;font-weight:700;color:var(--dark)">Torneio Esportivo começa dia 20/06</div>
+        <div style="font-size:0.76rem;color:#aaa;margin-top:3px">Ed. Física · há 6 dias</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-overlay" id="profile-modal">
+  <div class="modal" style="max-width:380px;text-align:center">
+    <div class="modal-head">
+      <h2>Meu Perfil</h2>
+      <button class="modal-close" onclick="closeModal('profile-modal')"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0 20px">
+      <div style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-dark));
+        display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:white"
+        class="u-initials">?</div>
+      <div>
+        <div style="font-size:1.1rem;font-weight:800;color:var(--dark)" class="u-name">...</div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-top:3px" class="u-email">...</div>
+        <div style="margin-top:8px">
+          <span style="background:var(--blue-pale);color:var(--blue);font-size:0.74rem;font-weight:700;
+            padding:3px 10px;border-radius:50px">
+            <i class="fas fa-user-graduate"></i> Aluno(a)
+          </span>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-danger2" style="width:100%" onclick="logout()">
+      <i class="fas fa-arrow-right-from-bracket"></i> Sair da conta
+    </button>
+  </div>
+</div>
+
+<script src="js/dashboard.js"></script>
+<script>
+  // Section switcher
+  function showSection(name) {
+    document.querySelectorAll('[id^="section-"]').forEach(s => s.classList.add('hidden'));
+    document.getElementById(`section-${name}`)?.classList.remove('hidden');
+
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    const map = { home:'nav-home', noticias:'nav-news', eventos:'nav-events', comunicados:'nav-comunicados' };
+    document.getElementById(map[name])?.classList.add('active');
+
+    if (name === 'noticias')    filterPostsAll('all');
+    if (name === 'comunicados') renderFiltered(['comunicado','aviso'], 'posts-comunicados');
+    if (name === 'eventos')     renderEventsLarge();
+    closeSidebarMobile();
+  }
+
+  // Render filtered posts into any container
+  function renderFiltered(cats, containerId, filterCat) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    let posts = getPosts();
+    if (filterCat && filterCat !== 'all') {
+      posts = posts.filter(p => p.categoria === filterCat);
+    } else if (Array.isArray(cats)) {
+      posts = posts.filter(p => cats.includes(p.categoria));
+    }
+    if (!posts.length) {
+      container.innerHTML = '<p style="color:#aaa;text-align:center;padding:30px;font-size:0.88rem">Nenhuma publicação encontrada.</p>';
+      return;
+    }
+    container.innerHTML = posts.map(post => {
+      const c = CAT[post.categoria] || CAT.noticia;
+      return `<div class="post-item" onclick="openPost(${post.id})">
+        <div class="post-meta"><span class="post-cat ${c.cls}"><i class="fas ${c.icon}"></i> ${c.label}</span><span class="post-date">${fmtDate(post.data)}</span></div>
+        <div class="post-title">${escHtml(post.titulo)}</div>
+        <div class="post-excerpt">${escHtml(post.excerpt)}</div>
+        <div class="post-author"><div class="author-av">${getInitials(post.autor)}</div>${escHtml(post.autor)}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Filter for the Noticias full-page section
+  function filterPostsAll(cat) {
+    renderFiltered(null, 'posts-feed-all', cat);
+    document.querySelectorAll('#section-noticias .filter-btn').forEach(b =>
+      b.classList.toggle('active', b.dataset.cat === cat));
+  }
+
+  const EVENTS_FULL = [
+    { dia:'20', mes:'Jun', titulo:'Torneio Esportivo Inter-Turmas', tipo:'Esporte', desc:'Futsal e vôlei na quadra poliesportiva. Saída: 7h30.' },
+    { dia:'25', mes:'Jun', titulo:'Visita ao Museu de Curvelo', tipo:'Pedagógico', desc:'Turmas 8°/9° EF e 2° EM. Autorização obrigatória.' },
+    { dia:'28', mes:'Jun', titulo:'Prazo ENEM — Inscrições', tipo:'Aviso', desc:'Data final para inscrições no ENEM 2025 pelo portal INEP.' },
+    { dia:'05', mes:'Jul', titulo:'2° Bimestre — Início das Provas', tipo:'Acadêmico', desc:'Provas em todas as turmas. Confira o cronograma.' },
+    { dia:'10', mes:'Jul', titulo:'12ª Gincana Cultural EEFE', tipo:'Evento', desc:'Tema: "Minas Gerais: Raízes e Futuro". Pátio e quadra.' },
+    { dia:'15', mes:'Jul', titulo:'Reunião de Pais e Mestres', tipo:'Institucional', desc:'Das 14h às 17h30 no auditório. Presença obrigatória.' },
+    { dia:'31', mes:'Jul', titulo:'Início do Recesso Escolar', tipo:'Calendário', desc:'Retorno previsto para 12 de agosto de 2025.' },
+    { dia:'12', mes:'Ago', titulo:'Retorno às Aulas — 2° Semestre', tipo:'Calendário', desc:'Início do segundo semestre letivo de 2025.' },
+  ];
+
+  function renderEventsLarge() {
+    const el = document.getElementById('events-full');
+    if (!el) return;
+    el.innerHTML = EVENTS_FULL.map(ev => `
+      <div class="event-item" style="align-items:center">
+        <div class="ev-date"><span class="day">${ev.dia}</span><span class="mon">${ev.mes}</span></div>
+        <div class="ev-info" style="flex:1">
+          <h4>${ev.titulo}</h4>
+          <p>${ev.desc}</p>
+        </div>
+        <span style="background:#F0F4F8;color:#555;font-size:0.7rem;font-weight:700;
+          padding:3px 9px;border-radius:50px;flex-shrink:0">${ev.tipo}</span>
+      </div>`).join('');
+  }
+
+  function searchPosts(q) {
+    if (!q) { renderPosts(); return; }
+    const term = q.toLowerCase();
+    const container = document.getElementById('posts-feed');
+    if (!container) return;
+    const posts = getPosts().filter(p =>
+      p.titulo.toLowerCase().includes(term) || p.excerpt.toLowerCase().includes(term));
+    if (!posts.length) {
+      container.innerHTML = `<p style="text-align:center;color:#aaa;padding:30px">Nenhum resultado para "<strong>${escHtml(q)}</strong>"</p>`;
+      return;
+    }
+    const saved = document.getElementById('posts-feed');
+    renderPostsInto(posts, saved);
+  }
+
+  function renderPostsInto(posts, container) {
+    container.innerHTML = posts.map(post => {
+      const cat = CAT[post.categoria] || CAT.noticia;
+      return `<div class="post-item" onclick="openPost(${post.id})">
+        <div class="post-meta"><span class="post-cat ${cat.cls}"><i class="fas ${cat.icon}"></i> ${cat.label}</span><span class="post-date">${fmtDate(post.data)}</span></div>
+        <div class="post-title">${escHtml(post.titulo)}</div>
+        <div class="post-excerpt">${escHtml(post.excerpt)}</div>
+        <div class="post-author"><div class="author-av">${getInitials(post.autor)}</div>${escHtml(post.autor)}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Welcome date string
+  document.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('wb-date-str');
+    if (el) {
+      const now = new Date();
+      el.textContent = now.toLocaleDateString('pt-BR', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    }
+  });
+</script>
+</body>
+</html>
